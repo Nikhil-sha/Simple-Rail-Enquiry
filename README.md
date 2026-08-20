@@ -1,2 +1,2 @@
 # Simple-Rail-Enquiry
-A simple interface for Indian rain enquiry.
+A simple interface for Indian rail enquiry.

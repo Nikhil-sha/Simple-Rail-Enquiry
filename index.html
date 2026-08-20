@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>RailPulse - Live IRCTC Rail Radar</title>
+	
+	<!-- Typography: Rubik -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+	
+	<!-- Icons: Font Awesome 6 -->
+	<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> -->
+	<link rel="stylesheet" href="/fontawesome-free-6.7.2-web/css/all.min.css">
+	
+	<!-- Tailwind CSS CDN -->
+	<script src="./tailwind@3.4.16/Tailwind.js"></script>
+	<script src="./tailwind@3.4.16/tailwind.config.js"></script>
+
+	<link rel="stylesheet" href="style.css" type="text/css" media="all" />
+</head>
+
+<body class="font-sans antialiased h-dvh w-vw flex flex-col select-none">
+	
+	<!-- Header -->
+	<header class="bg-white border-b border-slate-200/80 z-30 shadow-xs">
+		<div class="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
+			<div class="flex items-center space-x-2.5">
+				<div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white text-sm shadow-xs shadow-brand-500/30">
+					<i class="fa-solid fa-train-subway"></i>
+				</div>
+				<div class="inline-flex flex-col gap-0.5">
+					<span class="font-extrabold text-base tracking-tight text-slate-900 block leading-none">RailPulse</span>
+					<span class="text-[9px] font-medium tracking-wide uppercase text-brand-600 leading-none">Live IRCTC Intelligence</span>
+				</div>
+			</div>
+			
+			<div class="flex items-center space-x-1">
+				<button id="alert-modal-trigger" aria-label="System status alerts" class="text-slate-500 hover:text-brand-600 hover:bg-slate-100 p-2 rounded-xl text-sm transition-all relative">
+					<i class="fa-regular fa-bell"></i>
+					<span class="absolute top-2 right-2 w-2 h-2 bg-brand-600 rounded-full ring-2 ring-white"></span>
+				</button>
+			</div>
+		</div>
+	</header>
+	
+	<main class="max-w-md w-full mx-auto p-4 min-h-0 grow overflow-scroll">
+		
+		<!-- 1. SEARCH PAGE -->
+		<section id="page-search" class="view-stage view-hidden space-y-4">
+			<form id="form-search" class="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-3.5 shadow-sm">
+				<div class="space-y-2.5 relative">
+					<div>
+						<label for="search-from" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Origin Station Code</label>
+						<div class="relative">
+							<i class="fa-solid fa-location-dot absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs" aria-hidden="true"></i>
+							<input type="text" id="search-from" placeholder="e.g. YFP" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs font-semibold focus:outline-none uppercase focus:border-brand-600 focus:bg-white transition-all">
+						</div>
+					</div>
+					
+					<button type="button" id="btn-swap-stations" aria-label="Swap stations" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-brand-600 flex items-center justify-center shadow-sm active:scale-95 transition-all">
+						<i class="fa-solid fa-arrows-rotate text-xs" aria-hidden="true"></i>
+					</button>
+					
+					<div>
+						<label for="search-to" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Destination Station Code</label>
+						<div class="relative">
+							<i class="fa-solid fa-flag-checkered absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs" aria-hidden="true"></i>
+							<input type="text" id="search-to" placeholder="e.g. GTNR" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs font-semibold focus:outline-none uppercase focus:border-brand-600 focus:bg-white transition-all">
+						</div>
+					</div>
+				</div>
+				
+				<div>
+					<label for="search-date" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Date of Journey</label>
+					<input type="date" id="search-date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-brand-600 focus:bg-white transition-all">
+				</div>
+				
+				<button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-900 text-white font-bold h-11 rounded-xl text-xs tracking-wide shadow-md shadow-brand-600/20 active:scale-[0.99] transition-all flex items-center justify-center space-x-2">
+					<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+					<span>SEARCH TRAINS</span>
+				</button>
+			</form>
+			
+			<div id="history-search" class="space-y-1"></div>
+			<div id="search-results-container" class="space-y-3"></div>
+		</section>
+		
+		<!-- 2. ROUTE & SCHEDULE PAGE -->
+		<section id="page-status" class="view-stage view-hidden space-y-4">
+			<form id="form-status" class="bg-white border border-slate-200/80 rounded-2xl p-3 shadow-sm flex space-x-2">
+				<div class="relative flex-1">
+					<label for="status-train-no" class="sr-only">Train Number</label>
+					<i class="fa-solid fa-train absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs" aria-hidden="true"></i>
+					<input type="text" id="status-train-no" placeholder="Train Number (e.g. 15053)" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 h-10 text-xs font-semibold focus:outline-none focus:border-brand-600 focus:bg-white transition-all">
+				</div>
+				<button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 h-10 rounded-xl text-xs shadow-sm active:scale-95 transition-all">
+					GET ROUTE
+				</button>
+			</form>
+			
+			<div id="history-status" class="space-y-1"></div>
+			<div id="status-results-container" class="space-y-3"></div>
+		</section>
+		
+		<!-- 3. PNR PAGE -->
+		<section id="page-pnr" class="view-stage view-hidden space-y-4">
+			<form id="form-pnr" class="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-3 shadow-sm">
+				<label for="pnr-input" class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">PNR Status Tracker</label>
+				<div class="flex space-x-2">
+					<div class="relative flex-1">
+						<i class="fa-solid fa-ticket absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs" aria-hidden="true"></i>
+						<input type="number" id="pnr-input" placeholder="Enter 10-digit PNR" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 h-10 text-xs font-semibold focus:outline-none focus:border-brand-600 focus:bg-white transition-all">
+					</div>
+					<button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 h-10 rounded-xl text-xs shadow-sm active:scale-95 transition-all">
+						VERIFY
+					</button>
+				</div>
+			</form>
+			
+			<div id="history-pnr" class="space-y-1"></div>
+			<div id="pnr-results-container" class="space-y-3"></div>
+		</section>
+		
+		<!-- 4. LIVE BOARD PAGE -->
+		<section id="page-station" class="view-stage view-hidden space-y-4">
+			<form id="form-station" class="bg-white border border-slate-200/80 rounded-2xl p-3 shadow-sm flex space-x-2">
+				<div class="relative flex-1">
+					<label for="board-station" class="sr-only">Station Code</label>
+					<i class="fa-solid fa-building-columns absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs" aria-hidden="true"></i>
+					<input type="text" id="board-station" placeholder="Station Code (NDLS)" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 h-10 text-xs font-semibold focus:outline-none uppercase focus:border-brand-600 focus:bg-white transition-all">
+				</div>
+				<button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 h-10 rounded-xl text-xs shadow-sm active:scale-95 transition-all">
+					LOAD BOARD
+				</button>
+			</form>
+			
+			<div id="history-station" class="space-y-1"></div>
+			<div id="board-meta-container"></div>
+			<div id="board-results-container" class="space-y-2"></div>
+		</section>
+		
+		<!-- 5. SEATS AVAILABILITY PAGE -->
+		<section id="page-seatmap" class="view-stage view-hidden space-y-4">
+			<form id="form-seatmap" class="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-3 shadow-sm">
+				<div class="flex items-center justify-between border-b border-slate-100 pb-2">
+					<p class="text-xs font-bold text-slate-900 uppercase tracking-wide">Check Seat Availability</p>
+					<span class="text-[10px] text-brand-600 font-bold bg-brand-50 px-2 py-0.5 rounded-full">IRCTC PRS</span>
+				</div>
+				
+				<div class="grid grid-cols-2 gap-2">
+					<div>
+						<label for="seat-train" class="block text-[9px] font-bold text-slate-400 uppercase mb-0.5">Train Number</label>
+						<input type="text" id="seat-train" placeholder="15053" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none">
+					</div>
+					<div>
+						<label for="seat-class" class="block text-[9px] font-bold text-slate-400 uppercase mb-0.5">Class</label>
+						<select id="seat-class" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none">
+							<option value="SL">Sleeper (SL)</option>
+							<option value="3A">3 AC (3A)</option>
+							<option value="2A">2 AC (2A)</option>
+							<option value="1A">1 AC (1A)</option>
+							<option value="CC">AC Chair (CC)</option>
+							<option value="2S">2nd Sitting (2S)</option>
+						</select>
+					</div>
+				</div>
+				
+				<div class="grid grid-cols-2 gap-2">
+					<div>
+						<label for="seat-from" class="block text-[9px] font-bold text-slate-400 uppercase mb-0.5">From Station</label>
+						<input type="text" id="seat-from" placeholder="CPR" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none uppercase">
+					</div>
+					<div>
+						<label for="seat-to" class="block text-[9px] font-bold text-slate-400 uppercase mb-0.5">To Station</label>
+						<input type="text" id="seat-to" placeholder="GTNR" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none uppercase">
+					</div>
+				</div>
+				
+				<div>
+					<label for="seat-date" class="block text-[9px] font-bold text-slate-400 uppercase mb-0.5">Journey Date</label>
+					<input type="date" id="seat-date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none">
+				</div>
+				
+				<button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-900 text-white font-bold h-10 rounded-xl text-xs tracking-wide shadow-md shadow-brand-600/20 active:scale-[0.99] transition-all flex items-center justify-center space-x-2">
+					<i class="fa-solid fa-couch" aria-hidden="true"></i>
+					<span>CHECK SEAT CALENDAR</span>
+				</button>
+			</form>
+			
+			<div id="history-seatmap" class="space-y-1"></div>
+			<div id="seat-results-container" class="space-y-2"></div>
+		</section>
+		
+	</main>
+	
+	<!-- Bottom Navigation -->
+	<nav class="bg-white border-t border-slate-200/80 z-30 shadow-lg" aria-label="Main Navigation">
+		<div class="max-w-md mx-auto flex justify-around items-center h-16 px-2">
+			<a href="#search" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+				<i class="fa-solid fa-magnifying-glass text-base" aria-hidden="true"></i>
+				<span>Search</span>
+			</a>
+			<a href="#status" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+				<i class="fa-solid fa-route text-base" aria-hidden="true"></i>
+				<span>Route</span>
+			</a>
+			<a href="#pnr" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+				<i class="fa-solid fa-ticket text-base" aria-hidden="true"></i>
+				<span>PNR</span>
+			</a>
+			<a href="#station" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+				<i class="fa-solid fa-chalkboard-user text-base" aria-hidden="true"></i>
+				<span>Board</span>
+			</a>
+			<a href="#seatmap" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+				<i class="fa-solid fa-couch text-base" aria-hidden="true"></i>
+				<span>Seats</span>
+			</a>
+		</div>
+	</nav>
+	
+	<!-- Notification Modal -->
+	<div id="alert-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+		<div class="bg-white w-full max-w-xs rounded-2xl p-5 space-y-3 shadow-xl">
+			<div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+				<div class="flex items-center space-x-2">
+					<i class="fa-solid fa-circle-info text-brand-600" aria-hidden="true"></i>
+					<h3 id="modal-title" class="text-xs font-bold text-slate-900">System Status</h3>
+				</div>
+				<button id="alert-modal-close" aria-label="Close dialog" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+			</div>
+			<p class="text-xs text-slate-600 leading-relaxed">All queries powered directly by live endpoints with complete diagnostic & delay metadata.</p>
+			<div class="bg-slate-50 border border-slate-100 p-2.5 rounded-xl text-[10px] text-slate-500 font-mono space-y-1">
+				<p><i class="fa-solid fa-server mr-1" aria-hidden="true"></i> API Version: 1.0.0</p>
+				<p><i class="fa-solid fa-network-wired mr-1" aria-hidden="true"></i> Platform: Web-Client</p>
+			</div>
+		</div>
+	</div>
+	
+	<script src="./script.js" type="text/javascript" charset="utf-8"></script>
+</body>
+
+</html>

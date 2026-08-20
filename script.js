@@ -1,3 +1,5 @@
+const API_BASE = "https://railradar.in/app/v1";
+
 const HEADERS = {
   "Accept": "application/json",
   "Content-Type": "application/json",

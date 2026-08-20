@@ -16,13 +16,13 @@
   "categories": ["travel", "utilities", "navigation"],
   "icons": [
   {
-    "src": "/icons/icon-192x192.png",
+    "src": "./icons/icon-192x192.png",
     "sizes": "192x192",
     "type": "image/png",
     "purpose": "any"
   },
   {
-    "src": "/icons/icon-512x512.png",
+    "src": "./icons/icon-512x512.png",
     "sizes": "512x512",
     "type": "image/png",
     "purpose": "any"
@@ -32,12 +32,12 @@
     "name": "Live Train Status",
     "short_name": "Train Status",
     "description": "Track live location of running trains",
-    "url": "/#/status"
+    "url": "./#/status"
   },
   {
     "name": "Check PNR Status",
     "short_name": "PNR Check",
     "description": "View booking confirmation and updates",
-    "url": "/#/pnr"
+    "url": "./#/pnr"
   }]
 }

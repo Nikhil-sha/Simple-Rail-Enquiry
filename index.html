@@ -4,7 +4,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>RailPulse - Live IRCTC Rail Radar</title>
+	<title>Rail Enquiry - Real-time train status, live station boards, seat availability, and instant PNR tracking.</title>
 	
 	<!-- Typography: Rubik -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +13,13 @@
 	
 	<!-- Icons: Font Awesome 6 -->
 	<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> -->
-	<link rel="stylesheet" href="/fontawesome-free-6.7.2-web/css/all.min.css">
+	<link rel="stylesheet" href="./fontawesome-free-6.7.2-web/css/all.min.css">
 	
 	<!-- Tailwind CSS CDN -->
 	<script src="./tailwind@3.4.16/Tailwind.js"></script>
 	<script src="./tailwind@3.4.16/tailwind.config.js"></script>
 
-	<link rel="stylesheet" href="style.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="./style.css" type="text/css" media="all" />
 </head>
 
 <body class="font-sans antialiased h-dvh w-vw flex flex-col select-none">
@@ -32,8 +32,8 @@
 					<i class="fa-solid fa-train-subway"></i>
 				</div>
 				<div class="inline-flex flex-col gap-0.5">
-					<span class="font-extrabold text-base tracking-tight text-slate-900 block leading-none">RailPulse</span>
-					<span class="text-[9px] font-medium tracking-wide uppercase text-brand-600 leading-none">Live IRCTC Intelligence</span>
+					<span class="font-extrabold text-base tracking-tight text-slate-900 block leading-none">RailEnquiry</span>
+					<span class="text-[9px] font-medium tracking-wide uppercase text-brand-600 leading-none">simple train enquiry webapp</span>
 				</div>
 			</div>
 			
@@ -199,23 +199,23 @@
 	<!-- Bottom Navigation -->
 	<nav class="bg-white border-t border-slate-200/80 z-30 shadow-lg" aria-label="Main Navigation">
 		<div class="max-w-md mx-auto flex justify-around items-center h-16 px-2">
-			<a href="#search" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+			<a href="#/search" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
 				<i class="fa-solid fa-magnifying-glass text-base" aria-hidden="true"></i>
 				<span>Search</span>
 			</a>
-			<a href="#status" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+			<a href="#/status" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
 				<i class="fa-solid fa-route text-base" aria-hidden="true"></i>
 				<span>Route</span>
 			</a>
-			<a href="#pnr" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+			<a href="#/pnr" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
 				<i class="fa-solid fa-ticket text-base" aria-hidden="true"></i>
 				<span>PNR</span>
 			</a>
-			<a href="#station" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+			<a href="#/station" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
 				<i class="fa-solid fa-chalkboard-user text-base" aria-hidden="true"></i>
 				<span>Board</span>
 			</a>
-			<a href="#seatmap" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
+			<a href="#/seatmap" class="tab-btn flex flex-col items-center text-slate-400 hover:text-brand-600 text-[10px] font-bold space-y-1 transition-all py-1 px-2 rounded-xl">
 				<i class="fa-solid fa-couch text-base" aria-hidden="true"></i>
 				<span>Seats</span>
 			</a>

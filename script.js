@@ -1,4 +1,3 @@
-const API_BASE = "https://railradar.in/app/v1";
 const HEADERS = {
   "Accept": "application/json",
   "Content-Type": "application/json",
@@ -8,16 +7,16 @@ const HEADERS = {
 };
 
 const routes = {
-  '#search': 'page-search',
-  '#status': 'page-status',
-  '#pnr': 'page-pnr',
-  '#station': 'page-station',
-  '#seatmap': 'page-seatmap'
+  '#/search': 'page-search',
+  '#/status': 'page-status',
+  '#/pnr': 'page-pnr',
+  '#/station': 'page-station',
+  '#/seatmap': 'page-seatmap'
 };
 
 // Local Storage History Helper Engine
 const StorageManager = {
-  PREFIX: 'railpulse_history_',
+  PREFIX: 'railenquiry_history_',
   save(key, item) {
     try {
       let items = this.get(key);
@@ -93,7 +92,7 @@ function renderHistoryBadges(type, containerId, onSelectCallback) {
 }
 
 function router() {
-  const hash = window.location.hash || '#search';
+  const hash = window.location.hash || '#/search';
   const targetPageId = routes[hash] || 'page-search';
   
   document.querySelectorAll('.view-stage').forEach(page => {
@@ -304,7 +303,7 @@ async function fetchTrainsBetween() {
 
 function quickRouteCheck(trainNo) {
   document.getElementById('status-train-no').value = trainNo;
-  window.location.hash = '#status';
+  window.location.hash = '#/status';
   fetchTrainRoute();
 }
 
